@@ -39,7 +39,7 @@ Import the minified ESM bundle directly from a CDN:
 
 ```html
 <script type="module">
-    import Color, { DisplayP3 } from 'https://cdn.jsdelivr.net/npm/@fr0st/color@latest/dist/frost-color.esm.min.js';
+    import Color, { DisplayP3 } from 'https://cdn.jsdelivr.net/npm/@fr0st/color@5/dist/frost-color.esm.min.js';
 
     const color = Color.fromString('lavender');
     const displayP3 = DisplayP3.fromString('lavender');
@@ -53,7 +53,7 @@ Load the bundle from your own copy or a CDN:
 ```html
 <script src="/path/to/dist/frost-color.min.js"></script>
 <!-- or -->
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/color@latest/dist/frost-color.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/color@5/dist/frost-color.min.js"></script>
 <script>
     const color = globalThis.Color.fromString('oklch(0.7 0.15 250)');
 </script>
