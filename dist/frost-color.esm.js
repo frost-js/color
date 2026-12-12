@@ -1,4 +1,4 @@
-//#region src/vars.js
+// src/vars.js
 /**
 * Maps CSS color-space identifiers to instance conversion method names.
 * @type {Readonly<Record<string, string>>}
@@ -211,8 +211,7 @@ var CSS_COLORS = Object.freeze({
 	yellowgreen: "#9acd32"
 });
 
-//#endregion
-//#region src/helpers.js
+// src/helpers.js
 /**
 * Rounds a number to a fixed precision while normalizing negative zero.
 * @param {number} value The input value.
@@ -332,8 +331,7 @@ var findCssColorName = (hex) => {
 	return Object.entries(CSS_COLORS).find(([, value]) => value === `#${hex}`)?.[0] ?? null;
 };
 
-//#endregion
-//#region src/color.js
+// src/color.js
 /** @import A98Rgb from './spaces/a98-rgb.js' */
 /** @import DisplayP3 from './spaces/display-p3.js' */
 /** @import DisplayP3Linear from './spaces/display-p3-linear.js' */
@@ -872,13 +870,11 @@ var Color = class Color {
 	*/
 	withAlpha(alpha) {
 		const [channel1, channel2, channel3] = Object.values(this.toObject());
-		const Constructor = this.constructor;
-		return new Constructor(channel1, channel2, channel3, alpha);
+		return new this.constructor(channel1, channel2, channel3, alpha);
 	}
 };
 
-//#endregion
-//#region src/channels/rgb-color.js
+// src/channels/rgb-color.js
 /**
 * Shared RGB-style channel storage and immutable update helpers.
 */
@@ -939,8 +935,7 @@ var RgbColor = class extends Color {
 	* @returns {RgbColor} A new color instance.
 	*/
 	withBlue(blue) {
-		const Constructor = this.constructor;
-		return new Constructor(this.red, this.green, blue, this.alpha);
+		return new this.constructor(this.red, this.green, blue, this.alpha);
 	}
 	/**
 	* Returns a copy with a different green channel.
@@ -948,8 +943,7 @@ var RgbColor = class extends Color {
 	* @returns {RgbColor} A new color instance.
 	*/
 	withGreen(green) {
-		const Constructor = this.constructor;
-		return new Constructor(this.red, green, this.blue, this.alpha);
+		return new this.constructor(this.red, green, this.blue, this.alpha);
 	}
 	/**
 	* Returns a copy with a different red channel.
@@ -957,13 +951,11 @@ var RgbColor = class extends Color {
 	* @returns {RgbColor} A new color instance.
 	*/
 	withRed(red) {
-		const Constructor = this.constructor;
-		return new Constructor(red, this.green, this.blue, this.alpha);
+		return new this.constructor(red, this.green, this.blue, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/conversions.js
+// src/conversions.js
 /**
 * Applies a sign-preserving power transform.
 * @param {number} value The value.
@@ -992,7 +984,7 @@ var linearSrgbChannelToSrgb = (value) => {
 var rgbHue = (p, q, t) => {
 	t = (t + 1) % 1;
 	if (t < 1 / 6) return p + (q - p) * 6 * t;
-	if (t < 1 / 2) return q;
+	if (t < .5) return q;
 	if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
 	return p;
 };
@@ -1621,8 +1613,7 @@ var xyzD65ToXyzD50 = (x, y, z) => {
 	];
 };
 
-//#endregion
-//#region src/spaces/a98-rgb.js
+// src/spaces/a98-rgb.js
 /**
 * Represents an A98 RGB color.
 */
@@ -1643,8 +1634,7 @@ var A98Rgb = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/display-p3-linear.js
+// src/spaces/display-p3-linear.js
 /**
 * Represents a linear Display P3 color.
 */
@@ -1670,8 +1660,7 @@ var DisplayP3Linear = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/display-p3.js
+// src/spaces/display-p3.js
 /**
 * Represents a Display P3 color.
 */
@@ -1696,8 +1685,7 @@ var DisplayP3 = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/rgb.js
+// src/spaces/rgb.js
 /**
 * Represents an RGB color using 0-255 channel values.
 */
@@ -1762,8 +1750,7 @@ var Rgb = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/hex.js
+// src/spaces/hex.js
 /**
 * Represents an RGB color formatted as hexadecimal.
 */
@@ -1796,8 +1783,7 @@ var Hex = class extends Rgb {
 	}
 };
 
-//#endregion
-//#region src/spaces/hsl.js
+// src/spaces/hsl.js
 /**
 * Represents an HSL color.
 */
@@ -1884,8 +1870,7 @@ var Hsl = class extends Color {
 	* @returns {Hsl} A new color instance.
 	*/
 	withHue(hue) {
-		const Constructor = this.constructor;
-		return new Constructor(hue, this.saturation, this.lightness, this.alpha);
+		return new this.constructor(hue, this.saturation, this.lightness, this.alpha);
 	}
 	/**
 	* Returns a copy with a different lightness channel.
@@ -1893,8 +1878,7 @@ var Hsl = class extends Color {
 	* @returns {Hsl} A new color instance.
 	*/
 	withLightness(lightness) {
-		const Constructor = this.constructor;
-		return new Constructor(this.hue, this.saturation, lightness, this.alpha);
+		return new this.constructor(this.hue, this.saturation, lightness, this.alpha);
 	}
 	/**
 	* Returns a copy with a different saturation channel.
@@ -1902,13 +1886,11 @@ var Hsl = class extends Color {
 	* @returns {Hsl} A new color instance.
 	*/
 	withSaturation(saturation) {
-		const Constructor = this.constructor;
-		return new Constructor(this.hue, saturation, this.lightness, this.alpha);
+		return new this.constructor(this.hue, saturation, this.lightness, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/spaces/hwb.js
+// src/spaces/hwb.js
 /**
 * Represents an HWB color.
 */
@@ -1995,8 +1977,7 @@ var Hwb = class extends Color {
 	* @returns {Hwb} A new color instance.
 	*/
 	withBlackness(blackness) {
-		const Constructor = this.constructor;
-		return new Constructor(this.hue, this.whiteness, blackness, this.alpha);
+		return new this.constructor(this.hue, this.whiteness, blackness, this.alpha);
 	}
 	/**
 	* Returns a copy with a different hue channel.
@@ -2004,8 +1985,7 @@ var Hwb = class extends Color {
 	* @returns {Hwb} A new color instance.
 	*/
 	withHue(hue) {
-		const Constructor = this.constructor;
-		return new Constructor(hue, this.whiteness, this.blackness, this.alpha);
+		return new this.constructor(hue, this.whiteness, this.blackness, this.alpha);
 	}
 	/**
 	* Returns a copy with a different whiteness channel.
@@ -2013,13 +1993,11 @@ var Hwb = class extends Color {
 	* @returns {Hwb} A new color instance.
 	*/
 	withWhiteness(whiteness) {
-		const Constructor = this.constructor;
-		return new Constructor(this.hue, whiteness, this.blackness, this.alpha);
+		return new this.constructor(this.hue, whiteness, this.blackness, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/channels/lab-color.js
+// src/channels/lab-color.js
 /**
 * Shared Lab-style channel storage and immutable update helpers.
 */
@@ -2080,8 +2058,7 @@ var LabColor = class extends Color {
 	* @returns {LabColor} A new color instance.
 	*/
 	withA(a) {
-		const Constructor = this.constructor;
-		return new Constructor(this.lightness, a, this.b, this.alpha);
+		return new this.constructor(this.lightness, a, this.b, this.alpha);
 	}
 	/**
 	* Returns a copy with a different b channel.
@@ -2089,8 +2066,7 @@ var LabColor = class extends Color {
 	* @returns {LabColor} A new color instance.
 	*/
 	withB(b) {
-		const Constructor = this.constructor;
-		return new Constructor(this.lightness, this.a, b, this.alpha);
+		return new this.constructor(this.lightness, this.a, b, this.alpha);
 	}
 	/**
 	* Returns a copy with a different lightness channel.
@@ -2098,13 +2074,11 @@ var LabColor = class extends Color {
 	* @returns {LabColor} A new color instance.
 	*/
 	withLightness(lightness) {
-		const Constructor = this.constructor;
-		return new Constructor(lightness, this.a, this.b, this.alpha);
+		return new this.constructor(lightness, this.a, this.b, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/spaces/lab.js
+// src/spaces/lab.js
 /**
 * Represents a Lab color.
 */
@@ -2143,8 +2117,7 @@ var Lab = class extends LabColor {
 	}
 };
 
-//#endregion
-//#region src/channels/lch-color.js
+// src/channels/lch-color.js
 /**
 * Shared LCH-style channel storage and immutable update helpers.
 */
@@ -2204,8 +2177,7 @@ var LchColor = class extends Color {
 	* @returns {LchColor} A new color instance.
 	*/
 	withChroma(chroma) {
-		const Constructor = this.constructor;
-		return new Constructor(this.lightness, chroma, this.hue, this.alpha);
+		return new this.constructor(this.lightness, chroma, this.hue, this.alpha);
 	}
 	/**
 	* Returns a copy with a different hue channel.
@@ -2213,8 +2185,7 @@ var LchColor = class extends Color {
 	* @returns {LchColor} A new color instance.
 	*/
 	withHue(hue) {
-		const Constructor = this.constructor;
-		return new Constructor(this.lightness, this.chroma, hue, this.alpha);
+		return new this.constructor(this.lightness, this.chroma, hue, this.alpha);
 	}
 	/**
 	* Returns a copy with a different lightness channel.
@@ -2222,13 +2193,11 @@ var LchColor = class extends Color {
 	* @returns {LchColor} A new color instance.
 	*/
 	withLightness(lightness) {
-		const Constructor = this.constructor;
-		return new Constructor(lightness, this.chroma, this.hue, this.alpha);
+		return new this.constructor(lightness, this.chroma, this.hue, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/spaces/lch.js
+// src/spaces/lch.js
 /**
 * Represents an LCH color.
 */
@@ -2262,8 +2231,7 @@ var Lch = class extends LchColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/ok-lab.js
+// src/spaces/ok-lab.js
 /**
 * Represents an OKLab color.
 */
@@ -2298,8 +2266,7 @@ var OkLab = class extends LabColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/ok-lch.js
+// src/spaces/ok-lch.js
 /**
 * Represents an OKLCH color.
 */
@@ -2333,8 +2300,7 @@ var OkLch = class extends LchColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/pro-photo-rgb.js
+// src/spaces/pro-photo-rgb.js
 /**
 * Represents a ProPhoto RGB color.
 */
@@ -2359,8 +2325,7 @@ var ProPhotoRgb = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/rec-2020.js
+// src/spaces/rec-2020.js
 /**
 * Represents a Rec. 2020 color.
 */
@@ -2381,8 +2346,7 @@ var Rec2020 = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/srgb-linear.js
+// src/spaces/srgb-linear.js
 /**
 * Represents a linear sRGB color.
 */
@@ -2408,8 +2372,7 @@ var SrgbLinear = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/srgb.js
+// src/spaces/srgb.js
 /**
 * Represents an sRGB color.
 */
@@ -2449,8 +2412,7 @@ var Srgb = class extends RgbColor {
 	}
 };
 
-//#endregion
-//#region src/channels/xyz-color.js
+// src/channels/xyz-color.js
 /**
 * Shared XYZ-style channel storage and immutable update helpers.
 */
@@ -2511,8 +2473,7 @@ var XyzColor = class extends Color {
 	* @returns {XyzColor} A new color instance.
 	*/
 	withX(x) {
-		const Constructor = this.constructor;
-		return new Constructor(x, this.y, this.z, this.alpha);
+		return new this.constructor(x, this.y, this.z, this.alpha);
 	}
 	/**
 	* Returns a copy with a different y channel.
@@ -2520,8 +2481,7 @@ var XyzColor = class extends Color {
 	* @returns {XyzColor} A new color instance.
 	*/
 	withY(y) {
-		const Constructor = this.constructor;
-		return new Constructor(this.x, y, this.z, this.alpha);
+		return new this.constructor(this.x, y, this.z, this.alpha);
 	}
 	/**
 	* Returns a copy with a different z channel.
@@ -2529,13 +2489,11 @@ var XyzColor = class extends Color {
 	* @returns {XyzColor} A new color instance.
 	*/
 	withZ(z) {
-		const Constructor = this.constructor;
-		return new Constructor(this.x, this.y, z, this.alpha);
+		return new this.constructor(this.x, this.y, z, this.alpha);
 	}
 };
 
-//#endregion
-//#region src/spaces/xyz-d50.js
+// src/spaces/xyz-d50.js
 /**
 * Represents an XYZ D50 color.
 */
@@ -2566,8 +2524,7 @@ var XyzD50 = class extends XyzColor {
 	}
 };
 
-//#endregion
-//#region src/spaces/xyz-d65.js
+// src/spaces/xyz-d65.js
 /**
 * Represents an XYZ D65 color.
 */
@@ -2613,8 +2570,7 @@ var XyzD65 = class extends XyzColor {
 	}
 };
 
-//#endregion
-//#region src/index.js
+// src/index.js
 Object.assign(Color, {
 	A98Rgb,
 	DisplayP3,
@@ -2636,6 +2592,5 @@ Object.assign(Color, {
 });
 var src_default = Color;
 
-//#endregion
 export { A98Rgb, DisplayP3, DisplayP3Linear, Hex, Hsl, Hwb, Lab, Lch, OkLab, OkLch, ProPhotoRgb, Rec2020, Rgb, Srgb, SrgbLinear, XyzD50, XyzD65, src_default as default };
 //# sourceMappingURL=frost-color.esm.js.map

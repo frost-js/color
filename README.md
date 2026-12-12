@@ -59,7 +59,7 @@ Load the bundle from your own copy or a CDN:
 </script>
 ```
 
-The package root resolves to the prebuilt ESM bundle. Bundles under `dist/` and the source entry `src/index.js` are also available through matching package subpaths.
+Import JavaScript from the package root for the public API. It resolves to the prebuilt ESM bundle. You can also import bundles under `dist/` or the source entry `src/index.js`. Other source files are private.
 
 ## Usage
 
