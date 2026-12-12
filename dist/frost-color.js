@@ -218,25 +218,6 @@
 
 // src/helpers.js
 /**
-	* Rounds a number to a fixed precision while normalizing negative zero.
-	* @param {number} value The input value.
-	* @param {number} [precision=0] The decimal precision.
-	* @returns {number} The rounded value.
-	*/
-	var roundValue = (value, precision = 0) => {
-		const factor = 10 ** precision;
-		const rounded = (value < 0 ? -1 : 1) * (Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor);
-		return Object.is(rounded, -0) ? 0 : rounded;
-	};
-	/**
-	* Ensures a numeric value is finite.
-	* @param {number} value The value to validate.
-	* @throws {TypeError} If the value is not finite.
-	*/
-	var ensureFinite = (value) => {
-		if (!Number.isFinite(value)) throw new TypeError("Color channel values must be finite numbers.");
-	};
-	/**
 	* Clamps a value between a minimum and maximum bound.
 	* @param {number} value The value to clamp.
 	* @param {number} [min=0] The minimum value.
@@ -257,6 +238,22 @@
 		value %= 360;
 		if (value < 0) value += 360;
 		return value;
+	};
+	/**
+	* Ensures a numeric value is finite.
+	* @param {number} value The value to validate.
+	* @throws {TypeError} If the value is not finite.
+	*/
+	var ensureFinite = (value) => {
+		if (!Number.isFinite(value)) throw new TypeError("Color channel values must be finite numbers.");
+	};
+	/**
+	* Finds an exact CSS color keyword for a hex triplet.
+	* @param {string} hex The lowercase or uppercase hex string without `#`.
+	* @returns {string|null} The matching CSS color keyword, if any.
+	*/
+	var findCssColorName = (hex) => {
+		return Object.entries(CSS_COLORS).find(([, value]) => value === `#${hex}`)?.[0] ?? null;
 	};
 	/**
 	* Checks whether a color is within gamut bounds for the target space.
@@ -328,12 +325,15 @@
 		return match[2] ? number / 100 * percentMultiplier : number;
 	};
 	/**
-	* Finds an exact CSS color keyword for a hex triplet.
-	* @param {string} hex The lowercase or uppercase hex string without `#`.
-	* @returns {string|null} The matching CSS color keyword, if any.
+	* Rounds a number to a fixed precision while normalizing negative zero.
+	* @param {number} value The input value.
+	* @param {number} [precision=0] The decimal precision.
+	* @returns {number} The rounded value.
 	*/
-	var findCssColorName = (hex) => {
-		return Object.entries(CSS_COLORS).find(([, value]) => value === `#${hex}`)?.[0] ?? null;
+	var roundValue = (value, precision = 0) => {
+		const factor = 10 ** precision;
+		const rounded = (value < 0 ? -1 : 1) * (Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor);
+		return Object.is(rounded, -0) ? 0 : rounded;
 	};
 
 // src/color.js
@@ -962,15 +962,6 @@
 
 // src/conversions.js
 /**
-	* Applies a sign-preserving power transform.
-	* @param {number} value The value.
-	* @param {number} exponent The exponent.
-	* @returns {number} The transformed value.
-	*/
-	var powSigned = (value, exponent) => {
-		return value < 0 ? -Math.pow(-value, exponent) : Math.pow(value, exponent);
-	};
-	/**
 	* Converts a linear SRGB channel to gamma-corrected form.
 	* @param {number} value The channel value.
 	* @returns {number} The gamma-corrected channel value.
@@ -978,6 +969,15 @@
 	var linearSrgbChannelToSrgb = (value) => {
 		const absolute = Math.abs(value);
 		return absolute <= .0031308 ? value * 12.92 : (value < 0 ? -1 : 1) * (1.055 * Math.pow(absolute, 1 / 2.4) - .055);
+	};
+	/**
+	* Applies a sign-preserving power transform.
+	* @param {number} value The value.
+	* @param {number} exponent The exponent.
+	* @returns {number} The transformed value.
+	*/
+	var powSigned = (value, exponent) => {
+		return value < 0 ? -Math.pow(-value, exponent) : Math.pow(value, exponent);
 	};
 	/**
 	* Calculates the R, G or B value via hue interpolation.

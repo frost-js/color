@@ -1,31 +1,6 @@
 import { CSS_ANGLE_REGEX, CSS_COLORS, CSS_NUMBER_REGEX } from './vars.js';
 
 /**
- * Rounds a number to a fixed precision while normalizing negative zero.
- * @param {number} value The input value.
- * @param {number} [precision=0] The decimal precision.
- * @returns {number} The rounded value.
- */
-export const roundValue = (value, precision = 0) => {
-    const factor = 10 ** precision;
-    const sign = value < 0 ? -1 : 1;
-    const rounded = sign * (Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor);
-
-    return Object.is(rounded, -0) ? 0 : rounded;
-};
-
-/**
- * Ensures a numeric value is finite.
- * @param {number} value The value to validate.
- * @throws {TypeError} If the value is not finite.
- */
-export const ensureFinite = (value) => {
-    if (!Number.isFinite(value)) {
-        throw new TypeError('Color channel values must be finite numbers.');
-    }
-};
-
-/**
  * Clamps a value between a minimum and maximum bound.
  * @param {number} value The value to clamp.
  * @param {number} [min=0] The minimum value.
@@ -52,6 +27,27 @@ export const clampHue = (value) => {
     }
 
     return value;
+};
+
+/**
+ * Ensures a numeric value is finite.
+ * @param {number} value The value to validate.
+ * @throws {TypeError} If the value is not finite.
+ */
+export const ensureFinite = (value) => {
+    if (!Number.isFinite(value)) {
+        throw new TypeError('Color channel values must be finite numbers.');
+    }
+};
+
+/**
+ * Finds an exact CSS color keyword for a hex triplet.
+ * @param {string} hex The lowercase or uppercase hex string without `#`.
+ * @returns {string|null} The matching CSS color keyword, if any.
+ */
+export const findCssColorName = (hex) => {
+    return Object.entries(CSS_COLORS)
+        .find(([, value]) => value === `#${hex}`)?.[0] ?? null;
 };
 
 /**
@@ -169,11 +165,15 @@ export const parseCssNumber = (value, percentMultiplier = 1) => {
 };
 
 /**
- * Finds an exact CSS color keyword for a hex triplet.
- * @param {string} hex The lowercase or uppercase hex string without `#`.
- * @returns {string|null} The matching CSS color keyword, if any.
+ * Rounds a number to a fixed precision while normalizing negative zero.
+ * @param {number} value The input value.
+ * @param {number} [precision=0] The decimal precision.
+ * @returns {number} The rounded value.
  */
-export const findCssColorName = (hex) => {
-    return Object.entries(CSS_COLORS)
-        .find(([, value]) => value === `#${hex}`)?.[0] ?? null;
+export const roundValue = (value, precision = 0) => {
+    const factor = 10 ** precision;
+    const sign = value < 0 ? -1 : 1;
+    const rounded = sign * (Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor);
+
+    return Object.is(rounded, -0) ? 0 : rounded;
 };

@@ -1,16 +1,4 @@
 /**
- * Applies a sign-preserving power transform.
- * @param {number} value The value.
- * @param {number} exponent The exponent.
- * @returns {number} The transformed value.
- */
-const powSigned = (value, exponent) => {
-    return value < 0 ?
-        -(Math.pow(-value, exponent)) :
-        Math.pow(value, exponent);
-};
-
-/**
  * Converts a linear SRGB channel to gamma-corrected form.
  * @param {number} value The channel value.
  * @returns {number} The gamma-corrected channel value.
@@ -22,6 +10,18 @@ const linearSrgbChannelToSrgb = (value) => {
     return absolute <= 0.0031308 ?
         value * 12.92 :
         sign * ((1.055 * Math.pow(absolute, 1 / 2.4)) - 0.055);
+};
+
+/**
+ * Applies a sign-preserving power transform.
+ * @param {number} value The value.
+ * @param {number} exponent The exponent.
+ * @returns {number} The transformed value.
+ */
+const powSigned = (value, exponent) => {
+    return value < 0 ?
+        -(Math.pow(-value, exponent)) :
+        Math.pow(value, exponent);
 };
 
 /**
