@@ -1,6 +1,6 @@
 {
     "name": "@fr0st/color",
-    "version": "6.0.0",
+    "version": "6.0.1",
     "private": false,
     "description": "A modern JavaScript library for parsing, converting, and formatting colors.",
     "keywords": [
@@ -58,7 +58,7 @@
         "test:coverage": "vitest run --coverage"
     },
     "devDependencies": {
-        "@fr0st/eslint-config": "^7.0.0",
+        "@fr0st/eslint-config": "^7.0.1",
         "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.17.0",
         "vite": "^8.4.6",
