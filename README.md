@@ -136,7 +136,7 @@ console.log(okLch instanceof Color.OkLch); // true
 console.log(lab instanceof Color.Lab);     // true
 ```
 
-All channel inputs must be finite numbers. Alpha is clamped to 0–1 and hue is wrapped into 0–360 degrees. Other constructor channels deliberately retain finite extended values rather than being silently clipped, which allows out-of-gamut intermediate results.
+All channel inputs must be finite numbers. Alpha is clamped to 0–1 and hue is wrapped into 0–360 degrees. Other channels retain finite values outside the usual range so conversions can preserve out-of-gamut colors.
 
 Constructors and numeric factories retain negative chroma. Parsing `lch()` and `oklch()` strings clamps negative chroma to zero.
 
@@ -195,7 +195,9 @@ const vivid = Color.fromOkLch(0.72, 0.4, 30);
 const displayable = vivid.fitGamut('srgb').toSrgb();
 ```
 
-Gamut fitting returns the original instance if it already fits the target gamut. Otherwise, it maps through OKLCH and uses a precision-bounded binary search to reduce chroma magnitude, preserving its sign, until the converted channels fall within the target range. Colors at or beyond the OKLCH lightness boundaries are fitted to black or white. Otherwise, it preserves OKLCH lightness. The result retains alpha and uses the source instance's color space. Supported targets are:
+`fitGamut()` returns the original instance if the color already fits. Otherwise, it reduces OKLCH chroma toward zero while preserving its sign and the color’s lightness. Colors at or beyond the lightness limits become black or white. The result retains the original alpha and color space.
+
+#### Supported target spaces
 
 - `a98-rgb`
 - `display-p3`
@@ -261,8 +263,8 @@ Additional formatting methods and options are:
 
 - `Rgb#getHex(alpha = false, shortenHex = true)` returns hex digits without `#`. Hex output rounds and clamps RGB channels to 0–255 and encodes alpha as a rounded 0–255 byte when included.
 - `Rgb#toString(alpha = null, precision = 2, name = false)` can prefer an exact CSS color name. Name matching requires the original RGB channels to be integers within 0–255.
-- `Hex#toString(alpha = null, precision = 2, shortenHex = true, name = false)` can shorten hex and prefer a CSS color name matching the rounded, clamped RGB bytes. Its `precision` argument is accepted for a consistent signature but is unused.
-- `toColorString(alpha = null, precision = 2)` is the shared low-level serializer used by spaces whose native representation is `color(...)`.
+- `Hex#toString(alpha = null, precision = 2, shortenHex = true, name = false)` can shorten hex and prefer a CSS color name matching the rounded, clamped RGB bytes. The `precision` argument has no effect on hex output.
+- `toColorString(alpha = null, precision = 2)` formats the channels and optional alpha using CSS `color(...)` syntax.
 
 When `name = true`, a matching opaque keyword can be returned even with `alpha = true`. `transparent` is used only when alpha is included and equals zero. Passing `alpha = false` omits transparency even when names are preferred:
 
@@ -286,17 +288,9 @@ Frost Color throws `TypeError` when:
 
 ## Development
 
-Install dependencies with `npm ci`.
+From a source checkout, run `npm ci` and `npm run build` to rebuild the bundles.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-`npm test` runs the Vitest suite against the source files.
-
-`npm run test:coverage` runs the suite and writes coverage reports to `coverage/`.
+See [Contributing](./CONTRIBUTING.md) for linting and test instructions.
 
 ## License
 
